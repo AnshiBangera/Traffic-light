@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traffic Light Sequential Blink</title>
+  <style>
+    :root{ --bg:#222; --panel:#111; --rim:#333; --size:100px; }
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;}
+    body{
+      display:flex;align-items:flex-start;justify-content:flex-start;padding:20px;
+      background:url(la.jpg)  no-repeat center center fixed;
+      background-size: cover;
+    }
+    .traffic {
+      width:calc(var(--size) * 0.8);
+      background:linear-gradient(#2b2b2b,#111);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 8px 24px rgba(0,0,0,.6), inset 0 2px 6px rgba(255,255,255,.02);
+      display:flex;flex-direction:column;gap:12px;align-items:center
+    }
+    .light{
+      width:var(--size);height:var(--size);border-radius:50%;background:#222;box-shadow:inset -6px -6px 18px rgba(0,0,0,.6), inset 6px 6px 12px rgba(255,255,255,.02);
+      border:6px solid var(--rim);transition:filter .18s ease;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .light.red{background: #4b0f0f}
+    .light.yellow{background:#4b3a0f}
+    .light.green{background:#0f3b19}
+
+    .light.on.red{background:linear-gradient(#ff2b2b,#c30b0b);filter:brightness(1.2);box-shadow:0 0 18px rgba(255,40,40,.45)}
+    .light.on.yellow{background:linear-gradient(#ffd24d,#ffb100);filter:brightness(1.12);box-shadow:0 0 18px rgba(255,210,77,.4)}
+    .light.on.green{background:linear-gradient(#48e06d,#00a83f);filter:brightness(1.12);box-shadow:0 0 18px rgba(72,224,109,.4)}
+
+    @media (max-width:420px){:root{--size:70px}}
+  </style>
+</head>
+<body>
+  <div class="traffic">
+    <div class="light red" id="red"></div>
+    <div class="light yellow" id="yellow"></div>
+    <div class="light green" id="green"></div>
+    
+  </div>
+
+  <script>
+    const red = document.getElementById('red');
+    const yellow = document.getElementById('yellow');
+    const green = document.getElementById('green');
+    const lights = [red, yellow, green];
+
+    let index = 0;
+    function cycleLights(){
+      lights.forEach(l => l.classList.remove('on'));
+      lights[index].classList.add('on');
+      index = (index + 1) % lights.length;
+    }
+
+    cycleLights();
+    setInterval(cycleLights, 1000);
+  </script>
+</body>
+</html>
